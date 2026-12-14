@@ -44,9 +44,6 @@ public class SeatDataLoader {
             }
 
             int basePrice = parsePrice(rowNode.get("basePrice"), 0);
-            if (basePrice <= 0 && rowNode.has("basePricePaise")) {
-                basePrice = rowNode.path("basePricePaise").asInt(0) / 100;
-            }
 
             Map<Integer, Seat> rowSeatMap = new HashMap<>();
             for (JsonNode seatNode : rowNode.path("seats")) {
@@ -72,7 +69,7 @@ public class SeatDataLoader {
 
                 String rawStatus = seatNode.path("status").asText("AVAILABLE").trim().toUpperCase();
                 SeatStatus status = SeatStatus.AVAILABLE;
-                if ("SOLD".equals(rawStatus) || "BOOKED".equals(rawStatus) || "BROKEN".equals(rawStatus)) {
+                if ("SOLD".equals(rawStatus)) {
                     status = SeatStatus.BOOKED;
                 } else if ("HOLD".equals(rawStatus)) {
                     String expStr = seatNode.path("holdExpiresAt").asText(null);
